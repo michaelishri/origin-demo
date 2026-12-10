@@ -1,0 +1,98 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  /* Shown only until the canvas paints its first frame. */
+  background: #a8d8c8;
+  font-family:
+    ui-sans-system,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pond-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #a8d8c8;
+}
+
+.pond-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pond-canvas:active {
+  cursor: grabbing;
+}
+
+.pond-title {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.4rem;
+  margin: 0;
+  pointer-events: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: lowercase;
+  color: rgba(8, 47, 51, 0.55);
+}
+
+.pond-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: rgba(8, 47, 51, 0.75);
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+
+.pond-hint.is-dismissed {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pond-hint {
+    transition: none;
+  }
+}
